@@ -889,7 +889,7 @@ def update(frame):
 
     return dotA, dotB, track_lineA, track_lineB
 
-# Create animation
+# Create animation .
 ani = FuncAnimation(fig, update, frames=range(200), init_func=init, blit=True, interval=50)
 
 # For Jupyter notebook:
