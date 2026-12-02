@@ -1072,11 +1072,13 @@ Voeg op de juiste plaats(en) een update van de counter toe (per botsing moet de 
 
 Controleer de uitspraak in de video dat $\pi$ in eens opduikt bij de massaverhouding. 
 
-Wat is de beperkende factor in ons script om het aantal botsingen als functie van de massaverhouding te onderzokeen?
+Wat is de beperkende factor in ons script om het aantal botsingen als functie van de massaverhouding te onderzoeken?
 ```
 
 ```{solution} ex-deeltjes-12
-Jouw antwoord
+Bij grote massaverhoudingen (heel zwaar deeltje en heel licht deeltje) neemt het aantal botsingen sterk toe en verschijnen de cijfers van $\pi$ in de uitkomst(aantal botsingen).
+
+De beperkende factor in het script is de vaste, relatief grote tijdstap (dt = 0.1): bij grote massaverhoudingen kunnen de deeltjes in één tijdstap een botsing missen, waardoor het aantal botsingen niet meer klopt.
 ```
 
 
@@ -1096,13 +1098,12 @@ class ParticleClass:
         self.r += self.v * dt 
 
     def collide_detection(self, other):
-        return np.linalg.norm(self.r - other.r) <= (self.R + other.R)
-
+        return np.linalg.norm(self.r - other.r) <= (self.R + other.R) # np.linalg.norm berekent de afstand tussen de twee punten
 # Simulation parameters
-dt = 0.1         # time step
-num_steps = 530  # number of time steps
+dt = 0.1         # time step 
+num_steps = 530  # number of time steps 
 m1 = 1.0
-m2 = 1.0
+m2 = 50.0
 
 particleA = ParticleClass(m=m1, v=[0, 0], r=[-4.0, 0.0],R=0.45)  
 particleB = ParticleClass(m=m2, v=[-1, 0], r=[-2.0, 0.0],R=0.45)  
@@ -1144,30 +1145,30 @@ def update(frame):
 
     counter_text.set_text(f"Collisions: {counter}")
 
-    #collision detection and response
+    #collision detection and response -> snelheden na de botsing wordt berekend
     if particleA.collide_detection(particleB):
         vA, vB, mA, mB, rA, rB = particleA.v, particleB.v, particleA.m, particleB.m, particleA.r, particleB.r
         vA_new = vA - 2 * mB / (mA + mB) * np.dot(vA - vB, rA - rB) / (1e-12+np.linalg.norm(rA - rB))**2 * (rA - rB)
         vB_new = vB - 2 * mA / (mA + mB) * np.dot(vB - vA, rB - rA) / (1e-12+np.linalg.norm(rB - rA))**2 * (rB - rA)
         particleA.v = vA_new
         particleB.v = vB_new
-        ### YOUR CODE HERE ###
-
+        counter +=1
 
     # wall collision detection and response
-    if particleA.r[0]**2>100: # Check if particle is outside the bounds, np.abs could be used but is slower
+    if particleA.r[0]**2>100: # Check if particle is outside the bounds, np.abs could be used but is slower (10**2 = 100)
         particleA.v[0] = -particleA.v[0]
-        ### YOUR CODE HERE ###
+        counter +=1
     if particleA.r[1]**2>100: 
         particleA.v[1] = -particleA.v[1]
-        ### YOUR CODE HERE ###
+        counter +=1
 
     dot.set_data([particleB.r[0]], [particleB.r[1]])
     if particleB.r[0]**2>100: 
         particleB.v[0] = -particleB.v[0]
-
+        counter +=1
     if particleB.r[1]**2>100: 
         particleB.v[1] = -particleB.v[1]
+        counter +=1
 
     return dot, counter_text
 
@@ -1185,8 +1186,7 @@ Pas de bovenstaande code aan zodat $m_1 = 1$ en $m_2 = 50$. Run de code en geef 
 
 
 ```python tags=["NB1_eindantwoord"]
-#num_botsingen = ...
-### YOUR CODE HERE ###
+#num_botsingen = 21 
 ```
 
 ```{exercise}
