@@ -165,7 +165,9 @@ Maak een alternatieve vorm van de functie `create_particles` die alle deeltjes e
 def create_uniform_particles(particles):
     """ Leegmaken en opnieuw aanmaken van deeltjes met uniforme snelheid in lijst """
     particles.clear()
-    ### YOUR CODE HERE ###
+    for i in range(N):       
+        pos = np.random.uniform(-BOX_SIZE_0/2 + RADIUS, BOX_SIZE_0/2 - RADIUS, 2)
+        particles.append(ParticleClass(m=1.0, v=[0.0, V_0], r=pos, R=RADIUS))
 ```
 
 
@@ -177,10 +179,34 @@ Creëer `N` deeltjes met deze functie en plot hiervan de kinetische energie in d
 ```python tags=["NB4_numsteps"]
 # Jouw antwoord
 
-#def calculate_num_steps():
-#    return ...
+def calculate_num_steps():
+    afstand = 2 * BOX_SIZE_0
+    tijd = afstand/V_0
+    return int(tijd/DT) 
 
-### YOUR CODE HERE ###
+particles = []
+create_uniform_particles(particles)
+
+num_steps = calculate_num_steps()
+t = np.arange(num_steps)*DT
+ekin_x = []
+ekin_y = []
+
+for _ in range(num_steps):
+    kx = sum(0.5 * p.m * (p.v[0] ** 2) for p in particles) # totale kinetische energie systeem in x-richting
+    ky = sum(0.5 * p.m * (p.v[1] ** 2) for p in particles) # totale kinetische energie systeem in y-richting
+    ekin_x.append(kx)
+    ekin_y.append(ky)
+
+    take_time_step(particles)
+
+plt.figure()
+plt.plot(t, ekin_x, label="Kinetische energie x-richting")
+plt.plot(t, ekin_y, label="Kinetische energie y-richting")
+plt.xlabel("Tijd (s)")
+plt.ylabel("Kinetische energie")
+plt.legend()
+plt.show()
 ```
 
 <!-- #region tags=[] -->
@@ -370,7 +396,28 @@ for i in range(5000):
 norm_counts = tot_counts / 20
 
 def maxwell2d(v,a):
-### YOUR CODE HERE ###
+    return a * v * np.exp(-0.5 * a * v**2)
+
+# midden van de bins berekenen:
+v_centers = 0.5 * (bins[:-1] + bins[1:])
+
+popt, pcov = curve_fit(maxwell2d, v_centers, norm_counts)
+a_fit = popt[0]
+
+# temperatuur berekenen uit a = m / (kB * T) -> T = m / (kB * a)
+kB = 1.380649e-23
+m = particles[0].m
+T_fit = m / (kB * a_fit)  
+print(f"Gefitte parameter a = {a_fit:.4f}")
+print(f"Temperatuur uit fit T = {T_fit:.4f}")
+T_verwacht = (particles[0].m * V_0**2) / (2 * kB)
+print(f"Verwachte temperatuur T = {T_verwacht:.4f}")
+
+v_plot = np.linspace(0, 3 * V_0, 200)
+plt.stairs(norm_counts, bins, fill=True, alpha=0.6, label='Simulatie')
+plt.plot(v_plot, maxwell2d(v_plot, a_fit), 'r-', linewidth=2, label='Maxwell-Boltzmann fit')
+plt.legend()
+plt.show()
 ```
 
 ```{exercise}
