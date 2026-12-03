@@ -968,6 +968,8 @@ ani.save("deeltjes.gif", writer="pillow", fps=20)
 
 tijd = np.arange(len(botsingen))*dt
 plt.figure()
+plt.xlabel("Tijd (s)")
+plt.ylabel("Aantal botsingen")
 plt.plot(tijd,botsingen)
 plt.show()
 ```
