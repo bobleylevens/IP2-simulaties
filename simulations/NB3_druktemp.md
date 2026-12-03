@@ -223,7 +223,10 @@ Schrijf een functie die de temperatuur van het gas in onze simulatie bepaalt:
 ```python tags=["NB3_tempfun"]
 def temperature(particles) -> float:
     temp = 0.0 
-    ### YOUR CODE HERE ###
+    kb = 1.380649e-23
+    f = 2
+    gem_mv2 = np.mean([p.m * (p.v[0]**2 + p.v[1]**2) for p in particles])
+    temp = gem_mv2 / (f * kb)
     return temp
 ```
 
@@ -246,13 +249,13 @@ create_particles(particles)
 for i in range(100):
     take_time_step(particles)
     # vastleggen van temperatuur per tijdstap
-    ### YOUR CODE HERE ###
+    temperatures[i] = temperature(particles) 
 
 plt.figure()
 plt.xlabel('Time')
 plt.ylabel('Temperature')
 # plotten van tijd tegen temperatuur
-### YOUR CODE HERE ###
+plt.plot(times,temperatures)
 plt.show()
 ```
 
@@ -347,8 +350,11 @@ particles = []
 pressures = np.zeros(100, dtype=float)
 times = np.linspace(1, 100, 100)
 
-### YOUR CODE HERE ###
-
+create_particles(particles)
+for i in range(100):
+    take_time_step(particles)
+    pressures[i] = pressure
+    
 plt.figure()
 plt.xlabel('Time [step]')
 plt.ylabel('Pressure [a.u.]')
@@ -356,7 +362,9 @@ plt.ylabel('Pressure [a.u.]')
 plt.plot(times, pressures, '-r')
 
 plt.show()
-
+# De grafiek is niet vlak omdat de druk in deze simulatie ontstaat door botsingen van deeltjes tegen de wanden. 
+# Bij een beperkt aantal deeltjes botsen er in de sommige tijdstappen geen deeltjes tegen de wand (waardoor de gemeten druk 0 is), 
+# en alleen op momenten waarop er toevallig één of meer deeltjes de wand raken ontstaat een impulsverandering en daarmee een piek in de grafiek.
 ```
 
 <!-- #region tags=[] -->
@@ -376,8 +384,31 @@ Zet je initiële waarden weer terug.
 <!-- #endregion -->
 
 ```python tags=[]
-### YOUR CODE HERE ###
+N_init = N
+box_init = BOX_SIZE_0
 
+N = 400
+BOX_SIZE_0 = box_init * np.sqrt(N / N_init)
+
+particles = []
+pressures = np.zeros(100, dtype=float)
+times = np.linspace(1, 100, 100)
+
+create_particles(particles)
+for i in range(100):
+    take_time_step(particles)
+    pressures[i] = pressure
+    
+plt.figure()
+plt.xlabel('Time [step]')
+plt.ylabel('Pressure [a.u.]')
+
+plt.plot(times, pressures, '-r')
+
+plt.show()
+
+N = N_init
+BOX_SIZE_0 = box_init
 ```
 
 Een goedkoper alternatief bestaat uit het middelen van de druk over de tijd.
@@ -424,8 +455,15 @@ pressures = np.zeros(N_steps, dtype=float)
 times = np.linspace(1, N_steps, N_steps)
 
 create_particles(particles)
+for i in range(N_steps):
+    take_time_step(particles)
+    pressures[i] = pressure
 
-### YOUR CODE HERE ###
+plt.figure()
+plt.xlabel('Time [step]')
+plt.ylabel('Pressure [a.u.]')
+plt.plot(times, pressures, '-r')
+plt.show()
 
 ```
 
@@ -437,6 +475,7 @@ We kunnen de gevonden druk nu wel uitdrukken in SI-eenheden met behulp van de vo
 ```
 
 ```{solution} ex-druktemp-7
+De omgerekende druk komt niet op 10 bar uit omdat de simulatie een vereenvoudigd 2D-model is met een veel lagere deeltjesdichtheid en beginvoorwaarden dan echte lucht in een fietsband van 10 bar, waardoor er veel minder wandbotsingen plaatsvinden.
 ### YOUR CODE HERE ###
 ```
 
@@ -449,6 +488,7 @@ Leg op basis van de vormen die je ziet en de bijbehorende wiskunde uit dat dit e
 ```
 
 ```{solution} ex-druktemp-8
+De naam is logisch omdat het bij elke tijdstap een voortschrijdend gemiddelde berekent dat steeds de nieuwste meting meeneemt, en omdat oudere meetwaarden door herhaald vermenigvuldigen met (1-alpha) exponentieel minder zwaar meetellen terwijl de som van de factoren op 1 uitkomt.
 ### YOUR CODE HERE ###
 ```
 
@@ -479,7 +519,13 @@ Controleer of je uitkomst overeenkomt met de theorie en verifieer hiermee de cod
 ```
 
 ```python
-### YOUR CODE HERE ###
+v2_mean = np.mean([p.v[0]**2 + p.v[1]**2 for p in particles])
+A = BOX_SIZE_0**2  
+P_theorie = (p.m * N / A) * (v2_mean / 2)
+P_gem = np.mean(pressures)
+
+print(f"Gemiddelde druk simulatie: {P_gem:.4f}")
+print(f"Theoretische druk: {P_theorie:.4f}")
 ```
 
 In [de formule voor de tweedimensionale druk](2d_pressure) kan je de structuur van de ideale gaswet herkennen. 
