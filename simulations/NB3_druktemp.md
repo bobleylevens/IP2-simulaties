@@ -243,7 +243,7 @@ Gebruik deze functie om een simulatie te maken waarin je de temperatuur als func
 
 particles = []
 temperatures = np.zeros(100, dtype=float)
-times = np.linspace(1, 100, 100)
+times = np.linspace(1, 100, 100)*DT
 
 create_particles(particles)
 for i in range(100):
@@ -252,8 +252,8 @@ for i in range(100):
     temperatures[i] = temperature(particles) 
 
 plt.figure()
-plt.xlabel('Time')
-plt.ylabel('Temperature')
+plt.xlabel('Time(s)')
+plt.ylabel('Temperature(K)')
 # plotten van tijd tegen temperatuur
 plt.plot(times,temperatures)
 plt.show()
@@ -538,8 +538,14 @@ Herleid dezelfde formule af voor het driedimensionale geval. Laat zien welke rel
 
 
 ```{solution} ex-druktemp9b
-Geef hier de relatie tussen de constanten...
-### YOUR CODE HERE ###
+In 3D geldt voor de gemiddelde kwadratische snelheid dat $\langle v^2 \rangle = \langle v_x^2 \rangle + \langle v_y^2 \rangle + \langle v_z^2 \rangle$. Omdat het systeem geen voorkeursrichting heeft (isotropie), geldt $\langle v_x^2 \rangle = \langle v_y^2 \rangle = \langle v_z^2 \rangle$ en daarmee $\langle v_z^2 \rangle = \frac{1}{3}\langle v^2 \rangle$.
+
+Hiermee wordt de formule voor de gemiddelde druk in 3D:
+
+$$\langle P \rangle = \frac{mN}{A}\frac{\langle v^2 \rangle}{3}$$
+
+Relatie tussen het macroscopische en microscopische model:
+Macroscopisch beschrijft de ideale gaswet $PV = Nk_{\mathrm{B}}T$ het verband tussen druk $P$, volume $V$, deeltjestal $N$, temperatuur $T$ en de Boltzmannconstante $k_{\mathrm{B}}$. Microscopisch hangt de druk samen met de massa $m$ van de deeltjes, het aantal deeltjes $N$ en de gemiddelde kwadratische snelheid $\langle v^2 \rangle$.
 ```
 
 
