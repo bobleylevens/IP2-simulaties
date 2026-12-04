@@ -2,7 +2,7 @@
 authors = ["FreekPols <c.f.j.pols@tudelft.nl>"]
 channels = ["conda-forge"]
 name = "thermolab"
-platforms = ["win-64"]
+platforms = ["win-64", "osx-arm64"]
 version = "0.1.0"
 
 [tasks]
@@ -17,6 +17,9 @@ numpy = ">=2.5.3,<3"
 matplotlib = ">=3.11.2,<4"
 scipy = ">=1.18.1,<2"
 jupyterlab-git = ">=0.55.0,<0.56"
+python = ">=3.14.10,<3.16"
+jupyterlab = ">=4.6.6,<5"
+jupytext = ">=1.19.7,<2"
 
 
 [feature.development.pypi-dependencies]
