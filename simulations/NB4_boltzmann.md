@@ -409,9 +409,9 @@ kB = 1.380649e-23
 m = particles[0].m
 T_fit = m / (kB * a_fit)  
 print(f"Gefitte parameter a = {a_fit:.4f}")
-print(f"Temperatuur uit fit T = {T_fit:.4f}")
+print(f"Temperatuur uit fit T = {T_fit:.4e}")
 T_verwacht = (particles[0].m * V_0**2) / (2 * kB)
-print(f"Verwachte temperatuur T = {T_verwacht:.4f}")
+print(f"Verwachte temperatuur T = {T_verwacht:.4e}")
 
 v_plot = np.linspace(0, 3 * V_0, 200)
 plt.stairs(norm_counts, bins, fill=True, alpha=0.6, label='Simulatie')
